@@ -1,0 +1,346 @@
+/* Message List Styles */
+.messages-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 20px;
+  background: linear-gradient(to bottom, #fafbfc 0%, #f8fafc 50%, #ffffff 100%);
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+.messages-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+.messages-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+}
+
+.messages-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: #6b7280;
+  padding: 60px 30px;
+}
+
+.empty-icon {
+  color: #d1d5db;
+  margin-bottom: 24px;
+  opacity: 0.8;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.empty-state p {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: #374151;
+  letter-spacing: -0.01em;
+}
+
+.empty-state small {
+  font-size: 15px;
+  color: #6b7280;
+  line-height: 1.6;
+  max-width: 280px;
+}
+
+/* Messages List */
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Message Wrapper */
+.message-wrapper {
+  display: flex;
+  gap: 10px;
+  max-width: 85%;
+  animation: messageSlideIn 0.3s ease-out;
+}
+
+.message-wrapper.visitor {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message-wrapper.agent {
+  align-self: flex-start;
+  flex-direction: row;
+}
+
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Message Avatar */
+.message-avatar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-bottom: 4px;
+}
+
+.message-wrapper.visitor .message-avatar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.message-wrapper.agent .message-avatar {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(245, 87, 108, 0.3);
+}
+
+/* Message Bubble */
+.message {
+  position: relative;
+  border-radius: 18px;
+  padding: 12px 16px;
+  max-width: 100%;
+  word-wrap: break-word;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.message:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.message.visitor {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-bottom-right-radius: 6px;
+  box-shadow: 0 3px 12px rgba(102, 126, 234, 0.25);
+}
+
+.message.agent {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  color: #374151;
+  border: 1px solid rgba(102, 126, 234, 0.1);
+  border-bottom-left-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Message Content */
+.message-content {
+  line-height: 1.5;
+}
+
+.message-text {
+  margin: 0;
+  font-size: 14px;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* Message Meta Container */
+.message-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  gap: 8px;
+}
+
+/* Message Time */
+.message-time {
+  font-size: 11px;
+  opacity: 0.7;
+  font-weight: 500;
+  flex: 1;
+}
+
+.message.visitor .message-time {
+  color: rgba(255, 255, 255, 0.8);
+  text-align: left;
+}
+
+.message.agent .message-time {
+  color: #6b7280;
+  text-align: left;
+}
+
+/* Read Status Indicators */
+.read-status {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.read-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  transition: all 0.2s ease;
+}
+
+/* Visitor message read indicators */
+.message.visitor .read-indicator.sent {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.message.visitor .read-indicator.read {
+  color: #10b981;
+  animation: readStatusPulse 0.3s ease-out;
+}
+
+/* Agent message read indicators */
+.read-indicator.agent-read {
+  color: #10b981;
+  opacity: 0.8;
+}
+
+.message.agent .read-indicator.agent-read {
+  color: #10b981;
+}
+
+/* Read status animation */
+@keyframes readStatusPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+/* Hover effects for read indicators */
+.read-indicator:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Typing Indicator */
+.typing-indicator {
+  display: flex;
+  gap: 10px;
+  max-width: 85%;
+  align-self: flex-start;
+  flex-direction: row;
+  animation: messageSlideIn 0.3s ease-out;
+}
+
+.typing-bubble {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  border-bottom-left-radius: 6px;
+  padding: 16px 20px;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.typing-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.typing-dot {
+  width: 8px;
+  height: 8px;
+  background: #9ca3af;
+  border-radius: 50%;
+  animation: typingPulse 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0;
+}
+
+@keyframes typingPulse {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Enhanced Message Animations */
+.message-wrapper:nth-child(even) {
+  animation-delay: 0.1s;
+}
+
+.message-wrapper:nth-child(odd) {
+  animation-delay: 0.05s;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .message-wrapper {
+    max-width: 90%;
+  }
+  
+  .messages-container {
+    padding: 12px;
+  }
+  
+  .message {
+    padding: 10px 14px;
+  }
+  
+  .message-text {
+    font-size: 13px;
+  }
+  
+  .empty-state {
+    padding: 40px 20px;
+  }
+  
+  .empty-state p {
+    font-size: 18px;
+  }
+  
+  .empty-state small {
+    font-size: 14px;
+  }
+}

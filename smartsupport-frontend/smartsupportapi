@@ -1,0 +1,1297 @@
+Login
+
+POST 
+{{base_url}}/api/auth/login/
+
+{
+    "username": "support_agent_1",
+    "password": "password"
+}
+
+{
+    "status": true,
+    "status_code": 200,
+    "message": "Login successful",
+    "data": {
+        "token": "e49ceb982c0f6f11076bfac1a7a7d129a24a06da",
+        "user": {
+            "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "username": "support_agent_1",
+            "email": "agent1@company.com",
+            "full_name": "John Agent",
+            "role": "support_agent",
+            "business": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "business_name": "Tech Company Inc"
+        }
+    }
+}
+
+
+
+
+Get User detail need that user token
+GET {{base_url}}/api/auth/users/
+
+{
+    "count": 1,
+    "next": null,
+    "previous": null,
+    "results": [
+        {
+            "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "username": "support_agent_1",
+            "email": "agent1@company.com",
+            "first_name": "John",
+            "last_name": "Agent",
+            "full_name": "John Agent",
+            "phone_number": "",
+            "avatar": null,
+            "role": "support_agent",
+            "business": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "business_name": "Tech Company Inc",
+            "timezone": "America/New_York",
+            "email_notifications": false,
+            "desktop_notifications": false,
+            "sound_notifications": false,
+            "is_active": true,
+            "is_active_agent": true,
+            "last_activity": "2025-08-20T11:58:08.521004Z",
+            "created_at": "2025-08-10T07:50:36.574266Z"
+        }
+    ]
+}
+
+
+
+GET a single agent 
+
+{{base_url}}/api/auth/agents/c334633b-10c3-4ce6-bd96-cf708161e8a5
+
+
+{
+    "status": true,
+    "status_code": 200,
+    "message": "Agent retrieved successfully",
+    "data": {
+        "id": "c334633b-10c3-4ce6-bd96-cf708161e8a5",
+        "username": "support_agent_2",
+        "email": "agent2@company.com",
+        "first_name": "Support",
+        "last_name": "Agent",
+        "phone_number": "+9876543210",
+        "avatar": null,
+        "role": "support_agent",
+        "is_active_agent": true,
+        "timezone": "America/Los_Angeles",
+        "email_notifications": false,
+        "desktop_notifications": true,
+        "sound_notifications": false,
+        "created_at": "2025-08-10T07:52:45.841306Z",
+        "updated_at": "2025-08-18T12:16:30.578628Z",
+        "business_name": "Tech Company Inc",
+        "agent_status": {
+            "status": "online",
+            "status_message": "",
+            "max_concurrent_chats": 30,
+            "current_chat_count": 12,
+            "auto_away_minutes": 10,
+            "last_status_change": "2025-08-10T07:52:45.843579Z",
+            "last_seen": "2025-08-10T07:52:45.843408Z",
+            "is_available": true
+        }
+    }
+}
+
+
+
+GET all agents, need business or admin tokne
+
+{{base_url}}/api/auth/agents/
+
+{
+    "count": 2,
+    "next": null,
+    "previous": null,
+    "results": [
+        {
+            "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "username": "support_agent_1",
+            "email": "agent1@company.com",
+            "first_name": "John",
+            "last_name": "Agent",
+            "phone_number": "",
+            "avatar": null,
+            "role": "support_agent",
+            "is_active_agent": true,
+            "timezone": "America/New_York",
+            "email_notifications": false,
+            "desktop_notifications": false,
+            "sound_notifications": false,
+            "created_at": "2025-08-10T07:50:36.574266Z",
+            "updated_at": "2025-08-19T11:45:26.543592Z",
+            "business_name": "Tech Company Inc",
+            "agent_status": {
+                "status": "break",
+                "status_message": "asadasd",
+                "max_concurrent_chats": 30,
+                "current_chat_count": 4,
+                "auto_away_minutes": 10,
+                "last_status_change": "2025-08-19T11:45:48.816063Z",
+                "last_seen": "2025-08-19T11:18:17.238170Z",
+                "is_available": false
+            }
+        },
+        {
+            "id": "c334633b-10c3-4ce6-bd96-cf708161e8a5",
+            "username": "support_agent_2",
+            "email": "agent2@company.com",
+            "first_name": "Support",
+            "last_name": "Agent",
+            "phone_number": "+9876543210",
+            "avatar": null,
+            "role": "support_agent",
+            "is_active_agent": true,
+            "timezone": "America/Los_Angeles",
+            "email_notifications": false,
+            "desktop_notifications": true,
+            "sound_notifications": false,
+            "created_at": "2025-08-10T07:52:45.841306Z",
+            "updated_at": "2025-08-18T12:16:30.578628Z",
+            "business_name": "Tech Company Inc",
+            "agent_status": {
+                "status": "online",
+                "status_message": "",
+                "max_concurrent_chats": 30,
+                "current_chat_count": 12,
+                "auto_away_minutes": 10,
+                "last_status_change": "2025-08-10T07:52:45.843579Z",
+                "last_seen": "2025-08-10T07:52:45.843408Z",
+                "is_available": true
+            }
+        }
+    ]
+}
+
+
+
+
+
+Conversations
+
+
+start a conversation
+POST {{base_url}}/api/chat/conversations/
+
+{
+  "business_id": "{{business_id}}",
+  "session_id":"16f8f35f-3109-aae4-11ce-7b5f16304290"
+}
+
+
+{
+    "status": true,
+    "status_code": 200,
+    "message": "Conversation Started",
+    "data": {
+        "id": "83c998fb-0ff3-4564-aa99-3df5c10d81f8",
+        "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+        "visitor_id": "0b4e141b-452e-4a68-bb37-70a2c7dc8fa4",
+        "agent_id": null,
+        "visitor_session_id": "16f8f35f-3109-aae4-11ce-7b5f16304290",
+        "started_at": "2025-08-19T07:52:21.910027Z",
+        "ended_at": null,
+        "is_active": true,
+        "rating": null,
+        "rating_display": null,
+        "rating_comment": null,
+        "rated_at": null,
+        "conversation_messages": []
+    }
+}
+
+
+UPDATE converation
+PATCH {{base_url}}/api/chat/conversations/83c998fb-0ff3-4564-aa99-3df5c10d81f8/
+
+{
+//   "end_conversation": true
+  "rating": 4,
+  "rating_comment": "Very helpful support"
+}
+
+
+
+{
+    "status": true,
+    "status_code": 200,
+    "message": "Conversation updated successfully",
+    "data": {
+        "id": "83c998fb-0ff3-4564-aa99-3df5c10d81f8",
+        "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+        "visitor_id": "0b4e141b-452e-4a68-bb37-70a2c7dc8fa4",
+        "agent_id": null,
+        "visitor_session_id": "16f8f35f-3109-aae4-11ce-7b5f16304290",
+        "started_at": "2025-08-19T07:52:21.910027Z",
+        "ended_at": "2025-08-19T07:52:58.972442Z",
+        "is_active": false,
+        "rating": 4,
+        "rating_display": "4 - Good",
+        "rating_comment": "Very helpful support",
+        "rated_at": "2025-08-19T07:53:03.535797Z",
+        "conversation_messages": []
+    }
+}
+
+
+
+
+GET a single converation
+{{base_url}}/api/chat/conversations/7fe554da-a433-4fea-8145-196986791c0f
+
+{
+    "id": "7fe554da-a433-4fea-8145-196986791c0f",
+    "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+    "visitor_id": "ec115048-2ac9-4f21-8bb2-3a3b0d66cfa9",
+    "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+    "visitor_session_id": "session_1755593459345_hqmcho995",
+    "started_at": "2025-08-19T08:57:11.235250Z",
+    "ended_at": null,
+    "is_active": true,
+    "rating": null,
+    "rating_display": null,
+    "rating_comment": null,
+    "rated_at": null,
+    "conversation_messages": [
+        {
+            "id": "6a66d958-c3f9-4965-8a66-1635671da217",
+            "conversation_id": "7fe554da-a433-4fea-8145-196986791c0f",
+            "sender_type": "visitor",
+            "sender_id": "ec115048-2ac9-4f21-8bb2-3a3b0d66cfa9",
+            "text": "gg",
+            "sent_at": "2025-08-19T08:57:12.858423Z",
+            "is_read": false
+        },
+        {
+            "id": "20beaea7-8996-48fd-bf8d-ed9b46e95b37",
+            "conversation_id": "7fe554da-a433-4fea-8145-196986791c0f",
+            "sender_type": "visitor",
+            "sender_id": "ec115048-2ac9-4f21-8bb2-3a3b0d66cfa9",
+            "text": "1231",
+            "sent_at": "2025-08-19T09:05:10.516573Z",
+            "is_read": false
+        }
+    ]
+}
+
+
+get all converation of a business, need business token
+agent token will return that agents conversation 
+
+GET {{base_url}}/api/chat/conversations/
+
+{
+    "count": 103,
+    "next": "http://127.0.0.1:8000/api/chat/conversations/?page=2",
+    "previous": null,
+    "results": [
+        {
+            "id": "68a49a9d-7e5b-4b01-a378-0d27831549b9",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "e4281184-4306-4b58-ba59-22329c252ef1",
+            "agent_id": "aa1721ab-7eca-4ce2-988a-e9f69393969c",
+            "visitor_session_id": "session_1755683467514_gre84n62x",
+            "started_at": "2025-08-20T11:41:49.713819Z",
+            "ended_at": "2025-08-20T11:44:49.178916Z",
+            "is_active": false,
+            "rating": null,
+            "rating_display": null,
+            "rating_comment": null,
+            "rated_at": null,
+            "agent_data": {
+                "id": "aa1721ab-7eca-4ce2-988a-e9f69393969c",
+                "username": "support_agent_4",
+                "email": "agent4@company.com",
+                "first_name": "Agent",
+                "last_name": "4",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": true,
+                "desktop_notifications": true,
+                "sound_notifications": true,
+                "created_at": "2025-08-20T09:22:50.205431Z",
+                "updated_at": "2025-08-20T09:22:50.205442Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "online",
+                    "status_message": "",
+                    "max_concurrent_chats": 3,
+                    "current_chat_count": 0,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-20T09:22:50.208151Z",
+                    "last_seen": "2025-08-20T09:22:50.207993Z",
+                    "is_available": true
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "529e761a-4043-416d-93bb-448b8783fc62",
+                    "conversation_id": "68a49a9d-7e5b-4b01-a378-0d27831549b9",
+                    "sender_type": "visitor",
+                    "sender_id": "e4281184-4306-4b58-ba59-22329c252ef1",
+                    "text": "Ne w message",
+                    "sent_at": "2025-08-20T11:43:35.669545Z",
+                    "is_read": false
+                },
+                {
+                    "id": "32d471f4-41ca-42a3-863b-ab2c6579b04f",
+                    "conversation_id": "68a49a9d-7e5b-4b01-a378-0d27831549b9",
+                    "sender_type": "agent",
+                    "sender_id": "aa1721ab-7eca-4ce2-988a-e9f69393969c",
+                    "text": "Hello",
+                    "sent_at": "2025-08-20T11:44:14.047328Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "e27efd83-7dfd-4ebb-929c-95334d88f0ce",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "ea782cf3-c3a1-432d-8f78-e4852d39aa40",
+            "agent_id": "9265a9cb-f91c-4eab-8d0e-87e735cdeff3",
+            "visitor_session_id": "session_1755604617900_evljx5gfd",
+            "started_at": "2025-08-20T09:29:25.704902Z",
+            "ended_at": null,
+            "is_active": true,
+            "rating": null,
+            "rating_display": null,
+            "rating_comment": null,
+            "rated_at": null,
+            "agent_data": {
+                "id": "9265a9cb-f91c-4eab-8d0e-87e735cdeff3",
+                "username": "support_agent_3",
+                "email": "agent3@company.com",
+                "first_name": "John 3",
+                "last_name": "Agent",
+                "phone_number": "+1234567892",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": true,
+                "desktop_notifications": true,
+                "sound_notifications": true,
+                "created_at": "2025-08-20T09:11:05.688901Z",
+                "updated_at": "2025-08-20T09:11:05.688908Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "online",
+                    "status_message": "",
+                    "max_concurrent_chats": 3,
+                    "current_chat_count": 1,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-20T09:11:05.692125Z",
+                    "last_seen": "2025-08-20T09:11:05.691995Z",
+                    "is_available": true
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "bb8e2cc1-f42d-43dc-ac9c-874c6586eca2",
+                    "conversation_id": "e27efd83-7dfd-4ebb-929c-95334d88f0ce",
+                    "sender_type": "visitor",
+                    "sender_id": "ea782cf3-c3a1-432d-8f78-e4852d39aa40",
+                    "text": "New Message",
+                    "sent_at": "2025-08-20T09:29:32.135139Z",
+                    "is_read": false
+                },
+                {
+                    "id": "5f4db8fe-50e6-4e37-85a0-5033c820573d",
+                    "conversation_id": "e27efd83-7dfd-4ebb-929c-95334d88f0ce",
+                    "sender_type": "agent",
+                    "sender_id": "9265a9cb-f91c-4eab-8d0e-87e735cdeff3",
+                    "text": "Hi",
+                    "sent_at": "2025-08-20T09:31:00.977149Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "9c415c9e-edd4-43ed-82b2-e2520876b319",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "48718e49-32a5-4efb-9e21-d9bfa38a8795",
+            "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "visitor_session_id": "session_1755594587638_uym7wq1q9",
+            "started_at": "2025-08-19T09:16:47.568344Z",
+            "ended_at": "2025-08-19T09:27:49.831662Z",
+            "is_active": false,
+            "rating": null,
+            "rating_display": null,
+            "rating_comment": null,
+            "rated_at": null,
+            "agent_data": {
+                "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                "username": "support_agent_1",
+                "email": "agent1@company.com",
+                "first_name": "John",
+                "last_name": "Agent",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": false,
+                "desktop_notifications": false,
+                "sound_notifications": false,
+                "created_at": "2025-08-10T07:50:36.574266Z",
+                "updated_at": "2025-08-19T11:45:26.543592Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "break",
+                    "status_message": "asadasd",
+                    "max_concurrent_chats": 30,
+                    "current_chat_count": 4,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-19T11:45:48.816063Z",
+                    "last_seen": "2025-08-19T11:18:17.238170Z",
+                    "is_available": false
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "3c9154fc-e79a-4cad-9ec2-d2afe2107f11",
+                    "conversation_id": "9c415c9e-edd4-43ed-82b2-e2520876b319",
+                    "sender_type": "visitor",
+                    "sender_id": "48718e49-32a5-4efb-9e21-d9bfa38a8795",
+                    "text": "ff312",
+                    "sent_at": "2025-08-19T09:16:51.109551Z",
+                    "is_read": false
+                },
+                {
+                    "id": "ebf36d0c-6aed-47d9-a181-ec85b594ed17",
+                    "conversation_id": "9c415c9e-edd4-43ed-82b2-e2520876b319",
+                    "sender_type": "agent",
+                    "sender_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                    "text": "fhgfhdg",
+                    "sent_at": "2025-08-19T09:16:57.865108Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "76564d3a-e625-4ad5-8bc0-273a20cb9a91",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "6388ed53-12eb-4170-8ee1-7aa6396cd22e",
+            "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "visitor_session_id": "session_1755594574246_dmqyoipz4",
+            "started_at": "2025-08-19T09:09:47.668412Z",
+            "ended_at": "2025-08-19T09:16:46.845230Z",
+            "is_active": false,
+            "rating": null,
+            "rating_display": null,
+            "rating_comment": null,
+            "rated_at": null,
+            "agent_data": {
+                "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                "username": "support_agent_1",
+                "email": "agent1@company.com",
+                "first_name": "John",
+                "last_name": "Agent",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": false,
+                "desktop_notifications": false,
+                "sound_notifications": false,
+                "created_at": "2025-08-10T07:50:36.574266Z",
+                "updated_at": "2025-08-19T11:45:26.543592Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "break",
+                    "status_message": "asadasd",
+                    "max_concurrent_chats": 30,
+                    "current_chat_count": 4,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-19T11:45:48.816063Z",
+                    "last_seen": "2025-08-19T11:18:17.238170Z",
+                    "is_available": false
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "72a2c813-e042-42ca-b5c4-492335bcd163",
+                    "conversation_id": "76564d3a-e625-4ad5-8bc0-273a20cb9a91",
+                    "sender_type": "visitor",
+                    "sender_id": "6388ed53-12eb-4170-8ee1-7aa6396cd22e",
+                    "text": "da22",
+                    "sent_at": "2025-08-19T09:09:50.722638Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "bbb636b7-a508-4120-9f01-16d1c7d3eeaf",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "3f292ab2-56ec-4bba-aecd-fa1ecaabab00",
+            "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "visitor_session_id": "session_1755594541145_3mwp4w5x6",
+            "started_at": "2025-08-19T09:09:34.277821Z",
+            "ended_at": "2025-08-19T09:09:41.261279Z",
+            "is_active": false,
+            "rating": 5,
+            "rating_display": "5 - Excellent",
+            "rating_comment": "",
+            "rated_at": "2025-08-19T09:09:43.911173Z",
+            "agent_data": {
+                "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                "username": "support_agent_1",
+                "email": "agent1@company.com",
+                "first_name": "John",
+                "last_name": "Agent",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": false,
+                "desktop_notifications": false,
+                "sound_notifications": false,
+                "created_at": "2025-08-10T07:50:36.574266Z",
+                "updated_at": "2025-08-19T11:45:26.543592Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "break",
+                    "status_message": "asadasd",
+                    "max_concurrent_chats": 30,
+                    "current_chat_count": 4,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-19T11:45:48.816063Z",
+                    "last_seen": "2025-08-19T11:18:17.238170Z",
+                    "is_available": false
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "d8d12680-4b49-4aff-8fe1-8addaa40f987",
+                    "conversation_id": "bbb636b7-a508-4120-9f01-16d1c7d3eeaf",
+                    "sender_type": "visitor",
+                    "sender_id": "3f292ab2-56ec-4bba-aecd-fa1ecaabab00",
+                    "text": "asd123",
+                    "sent_at": "2025-08-19T09:09:36.465395Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "8fd167d7-2bae-49b3-88c8-fb429e114675",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "728d55b0-f2aa-4e23-a27a-1ef346c46c75",
+            "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "visitor_session_id": "session_1755594367807_bqavhxeut",
+            "started_at": "2025-08-19T09:09:01.173222Z",
+            "ended_at": "2025-08-19T09:09:31.682188Z",
+            "is_active": false,
+            "rating": null,
+            "rating_display": null,
+            "rating_comment": null,
+            "rated_at": null,
+            "agent_data": {
+                "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                "username": "support_agent_1",
+                "email": "agent1@company.com",
+                "first_name": "John",
+                "last_name": "Agent",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": false,
+                "desktop_notifications": false,
+                "sound_notifications": false,
+                "created_at": "2025-08-10T07:50:36.574266Z",
+                "updated_at": "2025-08-19T11:45:26.543592Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "break",
+                    "status_message": "asadasd",
+                    "max_concurrent_chats": 30,
+                    "current_chat_count": 4,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-19T11:45:48.816063Z",
+                    "last_seen": "2025-08-19T11:18:17.238170Z",
+                    "is_available": false
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "dcf248f6-6217-4e1f-a016-4b8bec413643",
+                    "conversation_id": "8fd167d7-2bae-49b3-88c8-fb429e114675",
+                    "sender_type": "visitor",
+                    "sender_id": "728d55b0-f2aa-4e23-a27a-1ef346c46c75",
+                    "text": "d123asd",
+                    "sent_at": "2025-08-19T09:09:13.216854Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "88035448-5153-44da-bf40-8c51dc4df3a0",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "b58733eb-b77c-4078-9cd6-ba0bf5dbeb4f",
+            "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "visitor_session_id": "session_1755593831206_huzukt4us",
+            "started_at": "2025-08-19T09:06:07.833168Z",
+            "ended_at": "2025-08-19T09:09:00.350422Z",
+            "is_active": false,
+            "rating": null,
+            "rating_display": null,
+            "rating_comment": null,
+            "rated_at": null,
+            "agent_data": {
+                "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                "username": "support_agent_1",
+                "email": "agent1@company.com",
+                "first_name": "John",
+                "last_name": "Agent",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": false,
+                "desktop_notifications": false,
+                "sound_notifications": false,
+                "created_at": "2025-08-10T07:50:36.574266Z",
+                "updated_at": "2025-08-19T11:45:26.543592Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "break",
+                    "status_message": "asadasd",
+                    "max_concurrent_chats": 30,
+                    "current_chat_count": 4,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-19T11:45:48.816063Z",
+                    "last_seen": "2025-08-19T11:18:17.238170Z",
+                    "is_available": false
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "eecd7850-ddc5-4978-884d-cf97ab27afd7",
+                    "conversation_id": "88035448-5153-44da-bf40-8c51dc4df3a0",
+                    "sender_type": "visitor",
+                    "sender_id": "b58733eb-b77c-4078-9cd6-ba0bf5dbeb4f",
+                    "text": "asdasd",
+                    "sent_at": "2025-08-19T09:06:10.445985Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "7fe554da-a433-4fea-8145-196986791c0f",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "ec115048-2ac9-4f21-8bb2-3a3b0d66cfa9",
+            "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "visitor_session_id": "session_1755593459345_hqmcho995",
+            "started_at": "2025-08-19T08:57:11.235250Z",
+            "ended_at": "2025-08-19T09:06:05.216832Z",
+            "is_active": false,
+            "rating": null,
+            "rating_display": null,
+            "rating_comment": null,
+            "rated_at": null,
+            "agent_data": {
+                "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                "username": "support_agent_1",
+                "email": "agent1@company.com",
+                "first_name": "John",
+                "last_name": "Agent",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": false,
+                "desktop_notifications": false,
+                "sound_notifications": false,
+                "created_at": "2025-08-10T07:50:36.574266Z",
+                "updated_at": "2025-08-19T11:45:26.543592Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "break",
+                    "status_message": "asadasd",
+                    "max_concurrent_chats": 30,
+                    "current_chat_count": 4,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-19T11:45:48.816063Z",
+                    "last_seen": "2025-08-19T11:18:17.238170Z",
+                    "is_available": false
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "6a66d958-c3f9-4965-8a66-1635671da217",
+                    "conversation_id": "7fe554da-a433-4fea-8145-196986791c0f",
+                    "sender_type": "visitor",
+                    "sender_id": "ec115048-2ac9-4f21-8bb2-3a3b0d66cfa9",
+                    "text": "gg",
+                    "sent_at": "2025-08-19T08:57:12.858423Z",
+                    "is_read": false
+                },
+                {
+                    "id": "20beaea7-8996-48fd-bf8d-ed9b46e95b37",
+                    "conversation_id": "7fe554da-a433-4fea-8145-196986791c0f",
+                    "sender_type": "visitor",
+                    "sender_id": "ec115048-2ac9-4f21-8bb2-3a3b0d66cfa9",
+                    "text": "1231",
+                    "sent_at": "2025-08-19T09:05:10.516573Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "5a341bd9-1466-4af4-b5ef-40276c2de8d7",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "8a5f365d-bdb0-400b-a7a0-e8a1d1099916",
+            "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "visitor_session_id": "session_1755593039497_bz8wwlq0n",
+            "started_at": "2025-08-19T08:50:59.378862Z",
+            "ended_at": "2025-08-19T08:51:04.516775Z",
+            "is_active": false,
+            "rating": 1,
+            "rating_display": "1 - Very Poor",
+            "rating_comment": "git gud",
+            "rated_at": "2025-08-19T08:51:19.056367Z",
+            "agent_data": {
+                "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                "username": "support_agent_1",
+                "email": "agent1@company.com",
+                "first_name": "John",
+                "last_name": "Agent",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": false,
+                "desktop_notifications": false,
+                "sound_notifications": false,
+                "created_at": "2025-08-10T07:50:36.574266Z",
+                "updated_at": "2025-08-19T11:45:26.543592Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "break",
+                    "status_message": "asadasd",
+                    "max_concurrent_chats": 30,
+                    "current_chat_count": 4,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-19T11:45:48.816063Z",
+                    "last_seen": "2025-08-19T11:18:17.238170Z",
+                    "is_available": false
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "c5405f8d-fd76-4dae-8219-c8a2f961b606",
+                    "conversation_id": "5a341bd9-1466-4af4-b5ef-40276c2de8d7",
+                    "sender_type": "visitor",
+                    "sender_id": "8a5f365d-bdb0-400b-a7a0-e8a1d1099916",
+                    "text": "gg",
+                    "sent_at": "2025-08-19T08:51:01.731500Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "b47fc3e8-b586-47df-8ff3-5dac7caf3a4a",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "99d77596-a08e-461c-9182-ce8782e9fb8d",
+            "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "visitor_session_id": "session_1755591029942_p3a6f8a29",
+            "started_at": "2025-08-19T08:43:59.518459Z",
+            "ended_at": "2025-08-19T08:44:03.914357Z",
+            "is_active": false,
+            "rating": 1,
+            "rating_display": "1 - Very Poor",
+            "rating_comment": "",
+            "rated_at": "2025-08-19T08:44:08.701036Z",
+            "agent_data": {
+                "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                "username": "support_agent_1",
+                "email": "agent1@company.com",
+                "first_name": "John",
+                "last_name": "Agent",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": false,
+                "desktop_notifications": false,
+                "sound_notifications": false,
+                "created_at": "2025-08-10T07:50:36.574266Z",
+                "updated_at": "2025-08-19T11:45:26.543592Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "break",
+                    "status_message": "asadasd",
+                    "max_concurrent_chats": 30,
+                    "current_chat_count": 4,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-19T11:45:48.816063Z",
+                    "last_seen": "2025-08-19T11:18:17.238170Z",
+                    "is_available": false
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "51c43c6f-fcee-4354-a645-8641e3abb393",
+                    "conversation_id": "b47fc3e8-b586-47df-8ff3-5dac7caf3a4a",
+                    "sender_type": "visitor",
+                    "sender_id": "99d77596-a08e-461c-9182-ce8782e9fb8d",
+                    "text": "gg",
+                    "sent_at": "2025-08-19T08:44:01.302191Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "665b1e80-be8b-4ccd-b412-fcec1b233687",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "38a33d16-75a6-42d9-9712-f81ad9695c23",
+            "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "visitor_session_id": "session_1755590980189_viy58sl1y",
+            "started_at": "2025-08-19T08:10:29.978376Z",
+            "ended_at": "2025-08-19T08:10:33.246660Z",
+            "is_active": false,
+            "rating": null,
+            "rating_display": null,
+            "rating_comment": null,
+            "rated_at": null,
+            "agent_data": {
+                "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                "username": "support_agent_1",
+                "email": "agent1@company.com",
+                "first_name": "John",
+                "last_name": "Agent",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": false,
+                "desktop_notifications": false,
+                "sound_notifications": false,
+                "created_at": "2025-08-10T07:50:36.574266Z",
+                "updated_at": "2025-08-19T11:45:26.543592Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "break",
+                    "status_message": "asadasd",
+                    "max_concurrent_chats": 30,
+                    "current_chat_count": 4,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-19T11:45:48.816063Z",
+                    "last_seen": "2025-08-19T11:18:17.238170Z",
+                    "is_available": false
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "a2adaeda-ecaf-4ec2-b75e-1d2860b393b5",
+                    "conversation_id": "665b1e80-be8b-4ccd-b412-fcec1b233687",
+                    "sender_type": "visitor",
+                    "sender_id": "38a33d16-75a6-42d9-9712-f81ad9695c23",
+                    "text": "aa",
+                    "sent_at": "2025-08-19T08:10:31.767133Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "3ac8a16d-ca41-4d51-9f9f-322af5ab7273",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "b23e753c-325a-49d3-9a85-1ecb0b0f0d2e",
+            "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "visitor_session_id": "session_1755590891822_nxvll3fd3",
+            "started_at": "2025-08-19T08:09:40.216000Z",
+            "ended_at": "2025-08-19T08:09:44.516345Z",
+            "is_active": false,
+            "rating": 5,
+            "rating_display": "5 - Excellent",
+            "rating_comment": "Haaa",
+            "rated_at": "2025-08-19T08:09:57.796136Z",
+            "agent_data": {
+                "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                "username": "support_agent_1",
+                "email": "agent1@company.com",
+                "first_name": "John",
+                "last_name": "Agent",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": false,
+                "desktop_notifications": false,
+                "sound_notifications": false,
+                "created_at": "2025-08-10T07:50:36.574266Z",
+                "updated_at": "2025-08-19T11:45:26.543592Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "break",
+                    "status_message": "asadasd",
+                    "max_concurrent_chats": 30,
+                    "current_chat_count": 4,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-19T11:45:48.816063Z",
+                    "last_seen": "2025-08-19T11:18:17.238170Z",
+                    "is_available": false
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "2301977a-b4e3-4156-a586-631b0c439406",
+                    "conversation_id": "3ac8a16d-ca41-4d51-9f9f-322af5ab7273",
+                    "sender_type": "visitor",
+                    "sender_id": "b23e753c-325a-49d3-9a85-1ecb0b0f0d2e",
+                    "text": "asf",
+                    "sent_at": "2025-08-19T08:09:42.566950Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "48ebe95a-b01a-44a1-9d99-9b60a944e6ae",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "a53deb6d-d223-4567-bc7a-90b288fe4059",
+            "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "visitor_session_id": "session_1755590810511_2slvyjdij",
+            "started_at": "2025-08-19T08:08:11.851212Z",
+            "ended_at": "2025-08-19T08:08:14.721126Z",
+            "is_active": false,
+            "rating": null,
+            "rating_display": null,
+            "rating_comment": null,
+            "rated_at": null,
+            "agent_data": {
+                "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                "username": "support_agent_1",
+                "email": "agent1@company.com",
+                "first_name": "John",
+                "last_name": "Agent",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": false,
+                "desktop_notifications": false,
+                "sound_notifications": false,
+                "created_at": "2025-08-10T07:50:36.574266Z",
+                "updated_at": "2025-08-19T11:45:26.543592Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "break",
+                    "status_message": "asadasd",
+                    "max_concurrent_chats": 30,
+                    "current_chat_count": 4,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-19T11:45:48.816063Z",
+                    "last_seen": "2025-08-19T11:18:17.238170Z",
+                    "is_available": false
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "6cd5a43b-8fe5-4067-ad5e-fea5cc0576ee",
+                    "conversation_id": "48ebe95a-b01a-44a1-9d99-9b60a944e6ae",
+                    "sender_type": "visitor",
+                    "sender_id": "a53deb6d-d223-4567-bc7a-90b288fe4059",
+                    "text": "asd",
+                    "sent_at": "2025-08-19T08:08:12.944464Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "8274a0e3-cdf6-4532-bee7-eb68d5b508e0",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "0ef4f3fc-1982-4859-8cc9-cd22ef88b36a",
+            "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "visitor_session_id": "session_1755590687818_pir4ad9fk",
+            "started_at": "2025-08-19T08:06:50.539416Z",
+            "ended_at": "2025-08-19T08:06:57.623564Z",
+            "is_active": false,
+            "rating": 5,
+            "rating_display": "5 - Excellent",
+            "rating_comment": "",
+            "rated_at": "2025-08-19T08:07:06.841391Z",
+            "agent_data": {
+                "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                "username": "support_agent_1",
+                "email": "agent1@company.com",
+                "first_name": "John",
+                "last_name": "Agent",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": false,
+                "desktop_notifications": false,
+                "sound_notifications": false,
+                "created_at": "2025-08-10T07:50:36.574266Z",
+                "updated_at": "2025-08-19T11:45:26.543592Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "break",
+                    "status_message": "asadasd",
+                    "max_concurrent_chats": 30,
+                    "current_chat_count": 4,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-19T11:45:48.816063Z",
+                    "last_seen": "2025-08-19T11:18:17.238170Z",
+                    "is_available": false
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "99b7b282-972b-43c1-8a67-e2fb741d952c",
+                    "conversation_id": "8274a0e3-cdf6-4532-bee7-eb68d5b508e0",
+                    "sender_type": "visitor",
+                    "sender_id": "0ef4f3fc-1982-4859-8cc9-cd22ef88b36a",
+                    "text": "jj",
+                    "sent_at": "2025-08-19T08:06:53.110559Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "1c3a7b25-a159-4ac6-be24-fe96300692bc",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "68f7db5a-9a74-4240-a604-ade4a0828eca",
+            "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "visitor_session_id": "session_1755590477469_t19zqkcds",
+            "started_at": "2025-08-19T08:04:47.850966Z",
+            "ended_at": "2025-08-19T08:04:54.566305Z",
+            "is_active": false,
+            "rating": null,
+            "rating_display": null,
+            "rating_comment": null,
+            "rated_at": null,
+            "agent_data": {
+                "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                "username": "support_agent_1",
+                "email": "agent1@company.com",
+                "first_name": "John",
+                "last_name": "Agent",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": false,
+                "desktop_notifications": false,
+                "sound_notifications": false,
+                "created_at": "2025-08-10T07:50:36.574266Z",
+                "updated_at": "2025-08-19T11:45:26.543592Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "break",
+                    "status_message": "asadasd",
+                    "max_concurrent_chats": 30,
+                    "current_chat_count": 4,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-19T11:45:48.816063Z",
+                    "last_seen": "2025-08-19T11:18:17.238170Z",
+                    "is_available": false
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "9239cf20-ded5-4a62-afd5-6ee6271b8a5d",
+                    "conversation_id": "1c3a7b25-a159-4ac6-be24-fe96300692bc",
+                    "sender_type": "visitor",
+                    "sender_id": "68f7db5a-9a74-4240-a604-ade4a0828eca",
+                    "text": "kk",
+                    "sent_at": "2025-08-19T08:04:49.831731Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "35942b05-e588-48d3-86ad-e1855edd1745",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "336f3784-150c-4bd7-bfe0-d30b1d15196d",
+            "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "visitor_session_id": "session_1755590312897_0ahur4x10",
+            "started_at": "2025-08-19T08:01:17.491712Z",
+            "ended_at": "2025-08-19T08:02:19.898989Z",
+            "is_active": false,
+            "rating": null,
+            "rating_display": null,
+            "rating_comment": null,
+            "rated_at": null,
+            "agent_data": {
+                "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                "username": "support_agent_1",
+                "email": "agent1@company.com",
+                "first_name": "John",
+                "last_name": "Agent",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": false,
+                "desktop_notifications": false,
+                "sound_notifications": false,
+                "created_at": "2025-08-10T07:50:36.574266Z",
+                "updated_at": "2025-08-19T11:45:26.543592Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "break",
+                    "status_message": "asadasd",
+                    "max_concurrent_chats": 30,
+                    "current_chat_count": 4,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-19T11:45:48.816063Z",
+                    "last_seen": "2025-08-19T11:18:17.238170Z",
+                    "is_available": false
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "de8b79ee-f5f4-493e-9619-7dc86c8d53d4",
+                    "conversation_id": "35942b05-e588-48d3-86ad-e1855edd1745",
+                    "sender_type": "visitor",
+                    "sender_id": "336f3784-150c-4bd7-bfe0-d30b1d15196d",
+                    "text": "h",
+                    "sent_at": "2025-08-19T08:02:16.380531Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "d3390366-f1aa-4ecd-b922-eaae77cbd4e6",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "336f3784-150c-4bd7-bfe0-d30b1d15196d",
+            "agent_id": "647882d1-7433-450e-88ad-5dbf7b470774",
+            "visitor_session_id": "session_1755590312897_0ahur4x10",
+            "started_at": "2025-08-19T07:59:39.999925Z",
+            "ended_at": "2025-08-19T08:00:31.220881Z",
+            "is_active": false,
+            "rating": 5,
+            "rating_display": "5 - Excellent",
+            "rating_comment": "",
+            "rated_at": "2025-08-19T08:00:39.254861Z",
+            "agent_data": {
+                "id": "647882d1-7433-450e-88ad-5dbf7b470774",
+                "username": "support_agent_1",
+                "email": "agent1@company.com",
+                "first_name": "John",
+                "last_name": "Agent",
+                "phone_number": "",
+                "avatar": null,
+                "role": "support_agent",
+                "is_active_agent": true,
+                "timezone": "America/New_York",
+                "email_notifications": false,
+                "desktop_notifications": false,
+                "sound_notifications": false,
+                "created_at": "2025-08-10T07:50:36.574266Z",
+                "updated_at": "2025-08-19T11:45:26.543592Z",
+                "business_name": "Tech Company Inc",
+                "agent_status": {
+                    "status": "break",
+                    "status_message": "asadasd",
+                    "max_concurrent_chats": 30,
+                    "current_chat_count": 4,
+                    "auto_away_minutes": 10,
+                    "last_status_change": "2025-08-19T11:45:48.816063Z",
+                    "last_seen": "2025-08-19T11:18:17.238170Z",
+                    "is_available": false
+                }
+            },
+            "conversation_messages": [
+                {
+                    "id": "afac6ea4-1c64-4aed-a3ad-d74cc3b88d72",
+                    "conversation_id": "d3390366-f1aa-4ecd-b922-eaae77cbd4e6",
+                    "sender_type": "visitor",
+                    "sender_id": "336f3784-150c-4bd7-bfe0-d30b1d15196d",
+                    "text": "Hi",
+                    "sent_at": "2025-08-19T08:00:27.842765Z",
+                    "is_read": false
+                }
+            ]
+        },
+        {
+            "id": "83c998fb-0ff3-4564-aa99-3df5c10d81f8",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "0b4e141b-452e-4a68-bb37-70a2c7dc8fa4",
+            "agent_id": null,
+            "visitor_session_id": "16f8f35f-3109-aae4-11ce-7b5f16304290",
+            "started_at": "2025-08-19T07:52:21.910027Z",
+            "ended_at": "2025-08-19T07:52:58.972442Z",
+            "is_active": false,
+            "rating": 4,
+            "rating_display": "4 - Good",
+            "rating_comment": "Very helpful support",
+            "rated_at": "2025-08-19T07:53:03.535797Z",
+            "agent_data": null,
+            "conversation_messages": []
+        },
+        {
+            "id": "17686a23-2264-4d0c-9f77-5b30ec19a932",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "6c1e0c92-7927-4509-a979-ef1090ecd700",
+            "agent_id": null,
+            "visitor_session_id": "session_1755579490925_uvxjiqhdd",
+            "started_at": "2025-08-19T07:25:43.965320Z",
+            "ended_at": null,
+            "is_active": true,
+            "rating": null,
+            "rating_display": null,
+            "rating_comment": null,
+            "rated_at": null,
+            "agent_data": null,
+            "conversation_messages": []
+        },
+        {
+            "id": "79be8436-bf90-48d3-a71b-b37b808b4292",
+            "business_id": "51a0ad4b-fb0c-4569-9956-f7bec83a76d3",
+            "visitor_id": "1cce62b2-f4d9-490e-858c-942f07f71b96",
+            "agent_id": null,
+            "visitor_session_id": "session_1755516370808_rwy6y16bb",
+            "started_at": "2025-08-18T11:49:32.244523Z",
+            "ended_at": null,
+            "is_active": true,
+            "rating": null,
+            "rating_display": null,
+            "rating_comment": null,
+            "rated_at": null,
+            "agent_data": null,
+            "conversation_messages": []
+        }
+    ]
+}
+
+
+Websockets
+
+
+agent will be listening to its own ws socket
+ws://localhost:8000/ws/agent/{agent_id}/
+
+
+for messagees
+
+ws://localhost:8000/ws/chat/{conversation_id}/
+
+

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Widget Embed Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .info-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+            margin-bottom: 20px;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        
+        .embed-section {
+            margin-top: 40px;
+            border-top: 2px solid #eee;
+            padding-top: 30px;
+        }
+        
+        .url-list {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .url-list ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .url-list li {
+            margin: 5px 0;
+            font-family: monospace;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Chat Widget Successfully Deployed!</h1>
+        
+        <div class="success">
+            <h3>✅ Your chat widget is now live and accessible from anywhere!</h3>
+        </div>
+        
+        <div class="info-card">
+            <h3>📍 Access URLs:</h3>
+            <div class="url-list">
+                <ul>
+                    <li><strong>Public URL:</strong> http://110.93.215.162:9001</li>
+                    <li><strong>Local URL:</strong> http://localhost:9001</li>
+                    <li><strong>Network URLs:</strong></li>
+                    <li>&nbsp;&nbsp;• http://192.168.2.100:9001</li>
+                    <li>&nbsp;&nbsp;• http://172.20.0.1:9001</li>
+                    <li>&nbsp;&nbsp;• http://172.19.0.1:9001</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="embed-section">
+            <h2>🔗 How to Embed Your Chat Widget</h2>
+            
+            <div class="info-card">
+                <h4>Option 1: Direct iFrame Embed</h4>
+                <p>Add this HTML code to any website where you want the chat widget to appear:</p>
+                <div class="code-block">
+&lt;iframe 
+    src="http://110.93.215.162:9001" 
+    width="100%" 
+    height="600"
+    frameborder="0"
+    style="border: none; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);"
+    title="Chat Widget"&gt;
+&lt;/iframe&gt;
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4>Option 2: Floating Chat Widget (Recommended)</h4>
+                <p>For a floating chat widget that appears in the corner of your website:</p>
+                <div class="code-block">
+&lt;iframe 
+    src="http://110.93.215.162:9001" 
+    style="
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 350px;
+        height: 500px;
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+        z-index: 1000;
+    "
+    title="Chat Support"&gt;
+&lt;/iframe&gt;
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4>Option 3: Responsive Embed</h4>
+                <p>For responsive design that adapts to different screen sizes:</p>
+                <div class="code-block">
+&lt;div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%;"&gt;
+    &lt;iframe 
+        src="http://110.93.215.162:9001"
+        style="
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 10px;
+        "
+        title="Chat Widget"&gt;
+    &lt;/iframe&gt;
+&lt;/div&gt;
+                </div>
+            </div>
+        </div>
+
+        <div class="embed-section">
+            <h2>⚙️ Server Management</h2>
+            
+            <div class="info-card">
+                <h4>Production Script Commands:</h4>
+                <div class="code-block">
+# Start the server
+./start-production.sh start
+
+# Check server status
+./start-production.sh status
+
+# Stop the server
+./start-production.sh stop
+
+# Restart the server
+./start-production.sh restart
+                </div>
+            </div>
+        </div>
+
+        <div class="warning">
+            <h4>⚠️ Important Notes:</h4>
+            <ul>
+                <li><strong>Firewall:</strong> Make sure port 9001 is open in your cloud provider's security group/firewall</li>
+                <li><strong>HTTPS:</strong> For production use, consider setting up HTTPS with a reverse proxy (nginx/apache)</li>
+                <li><strong>Domain:</strong> You can point a domain name to your IP for a more professional setup</li>
+                <li><strong>Auto-start:</strong> To start the server automatically on boot, add the start command to your system's startup scripts</li>
+            </ul>
+        </div>
+
+        <div class="success">
+            <h4>🎉 Features Available:</h4>
+            <ul>
+                <li>✅ Real-time messaging with WebSocket support</li>
+                <li>✅ Session persistence across page refreshes</li>
+                <li>✅ Auto-open chat if previous messages exist</li>
+                <li>✅ Responsive design for mobile and desktop</li>
+                <li>✅ Modern, polished UI with animations</li>
+                <li>✅ Connection status indicators</li>
+                <li>✅ Message history and conversation continuity</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Demo: Floating chat widget embedded -->
+    <iframe 
+        src="http://110.93.215.162:9001" 
+        style="
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+        "
+        title="Live Chat Support">
+    </iframe>
+</body>
+</html>
